@@ -629,14 +629,10 @@
 <span class="key">Display:</span> 27" 1920x1080 @ 180 Hz
 <span class="key">Time:</span> <span id="now"></span>
 <span class="key">Uptime:</span> <span id="uptime"></span>
+<span class="key">Status:</span> <span id="status">offline</span>
 
 <span style="background:#7f8c8d">   </span><span style="background:#ed1515">   </span><span style="background:#11d116">   </span><span style="background:#f67400">   </span><span style="background:#1d99f3">   </span><span style="background:#9b59b6">   </span><span style="background:#1abc9c">   </span><span style="background:#fcfcfc">   </span>
 <span style="background:#4d4d4d">   </span><span style="background:#c0392b">   </span><span style="background:#1cdc9a">   </span><span style="background:#fdbc4b">   </span><span style="background:#3daee9">   </span><span style="background:#8e44ad">   </span><span style="background:#16a085">   </span><span style="background:#ffffff">   </span></pre>
-                </div>
-
-                <div class="section">
-                    <div class="section-title">Currently:</div>
-                    <div><span class="key">Status:</span> <span id="status">offline</span></div>
                 </div>
 
                 <div class="section">
@@ -651,6 +647,15 @@
                         <a href="https://t.me/sacon1s" target="_blank">Telegram</a>
                         <a href="https://github.com/sacon1s" target="_blank">GitHub</a>
                         <span>Discord: brainrotkiller3000</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Projects:</div>
+                    <div class="links-list links">
+                        <a href="https://github.com/sacon1s/lifus" target="_blank">lifus</a>
+                        <a href="https://github.com/sacon1s/blizzard" target="_blank">blizzard</a>
+                        <span>(abandoned)</span>
                     </div>
                 </div>
 
@@ -888,7 +893,13 @@
             tick();
             setInterval(tick, 1000);
 
-            input.focus();
+            function toTop() {
+                terminal.scrollTop = 0;
+            }
+            toTop();
+            window.addEventListener('load', toTop);
+            input.focus({ preventScroll: true });
+            toTop();
         })();
     </script>
 
