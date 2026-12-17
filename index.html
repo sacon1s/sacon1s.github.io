@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sacon1s@sacon1sarch</title>
+    <style>
+        @font-face {
+            font-family: 'NothingDots';
+            src: url('fonts/NothingDots.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'NothingDotsLight';
+            src: url('fonts/NothingDotsLight.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'SpaceGrotesk';
+            src: url('fonts/SpaceGrotesk.ttf') format('truetype');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #232629;
+            --chrome: #31363b;
+            --chrome-text: #eff0f1;
+            --fg: #fcfcfc;
+            --logo: #ffffff;
+            --logo-dim: #585b70;
+            --key: #a6adc8;
+            --title: #ff2a2a;
+            --link: #3daee9;
+            --muted: #7f8387;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        .desktop {
+            position: fixed;
+            inset: 0;
+            background: url('wallpaper.jpeg') center / cover no-repeat;
+        }
+
+        .widget {
+            position: absolute;
+            width: 9.69vw;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            overflow: hidden;
+            container-type: inline-size;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .weather {
+            left: 16.41vw;
+            top: 7.04vh;
+            background: rgba(42, 43, 42, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #e6e6e6;
+        }
+
+        .weather-icon {
+            position: absolute;
+            right: 1.8cqw;
+            top: 6cqw;
+            width: 30cqw;
+            height: 30cqw;
+            fill: none;
+            stroke: #f2f2f2;
+            stroke-width: 0.95;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .weather-temp {
+            position: absolute;
+            left: 10cqw;
+            top: 50cqw;
+            font-family: 'NothingDots', monospace;
+            font-weight: 700;
+            font-size: 24cqw;
+            line-height: 1;
+            color: #f2f2f2;
+        }
+
+        .weather-cond {
+            position: absolute;
+            left: 7.5cqw;
+            top: 77cqw;
+            font-family: 'NothingDotsLight', 'NothingDots', monospace;
+            font-weight: 400;
+            font-size: 12cqw;
+            line-height: 1;
+            color: #bfbfbf;
+        }
+
+        .cat {
+            left: 46.35vw;
+            top: 7.04vh;
+        }
+
+        .cat img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1);
+        }
+
+        .panel {
+            position: fixed;
+            top: 1.4vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 43.5vw;
+            height: 34px;
+            padding: 0 14px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            background: rgba(17, 17, 17, 0.95);
+            border-radius: 17px;
+            color: #d6d6d6;
+            font-family: 'SpaceGrotesk', 'Noto Sans', sans-serif;
+            font-size: 12px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .panel-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .pill-red {
+            width: 22px;
+            height: 8px;
+            border-radius: 4px;
+            background: #e62117;
+        }
+
+        .panel-weather {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .panel-icon {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: #d6d6d6;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .panel-right {
+            justify-self: end;
+        }
+
+        .tray {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tray img {
+            width: 16px;
+            height: 16px;
+            display: block;
+        }
+
+        .panel-clock {
+            font-family: 'NothingDots', monospace;
+            font-weight: 700;
+            font-size: 17px;
+            line-height: 1;
+            color: #ffffff;
+        }
+
+        .dock {
+            position: fixed;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 38px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(17, 17, 17, 0.95);
+            border-radius: 19px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .dock-sep {
+            width: 1px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .dock-app {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .dock-app.active {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .dock-app img {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+
+        .dock-app.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            width: 10px;
+            height: 2px;
+            margin-left: -5px;
+            border-radius: 1px;
+            background: #e6e6e6;
+        }
+
+        .dock-tool {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: #d0d0d0;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dock-tool.dots {
+            fill: #b0b0b0;
+            stroke: none;
+        }
+
+        .window {
+            position: absolute;
+            left: 8.4vw;
+            top: 29.4vh;
+            width: 51.7vw;
+            height: 51.9vh;
+            background: var(--bg);
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Noto Sans Mono', 'DejaVu Sans Mono', monospace;
+            font-size: max(9px, 0.69vw);
+            line-height: 1.15;
+            color: var(--fg);
+        }
+
+        .titlebar,
+        .toolbar {
+            flex-shrink: 0;
+            background: var(--chrome);
+            color: var(--chrome-text);
+            font-family: 'Noto Sans', sans-serif;
+            font-size: 13px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .titlebar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            height: 30px;
+            padding: 0 10px;
+        }
+
+        .title {
+            grid-column: 2;
+        }
+
+        .tb-left,
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .controls {
+            grid-column: 3;
+            justify-self: end;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 36px;
+            padding: 0 12px;
+        }
+
+        .tb-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .tb-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dim {
+            color: var(--muted);
+        }
+
+        .help {
+            font-size: 15px;
+        }
+
+        .ic {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .terminal {
+            flex: 1;
+            min-height: 0;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #4d5257 transparent;
+        }
+
+        .neofetch {
+            display: flex;
+            align-items: flex-start;
+            flex-shrink: 0;
+        }
+
+        .logo,
+        .info {
+            font: inherit;
+            line-height: inherit;
+            white-space: pre;
+        }
+
+        .logo {
+            width: 41ch;
+            flex-shrink: 0;
+            font-weight: bold;
+            color: var(--logo-dim);
+        }
+
+        .logo .w {
+            color: var(--logo);
+        }
+
+        .info {
+            color: var(--fg);
+        }
+
+        .user-name {
+            color: var(--title);
+            font-weight: bold;
+        }
+
+        .key {
+            color: var(--key);
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 1.15em;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            color: var(--key);
+            font-weight: bold;
+        }
+
+        .about-text {
+            max-width: 80ch;
+        }
+
+        .links-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 3ch;
+        }
+
+        .links a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .session {
+            margin-top: auto;
+            padding-top: 1.15em;
+            flex-shrink: 0;
+        }
+
+        .history div {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .prompt-line {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .ps1 {
+            flex-shrink: 0;
+            white-space: pre;
+        }
+
+        .cmd {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0;
+            color: var(--fg);
+            font: inherit;
+            caret-color: var(--fg);
+        }
+
+        @media (max-width: 800px) {
+            .widget,
+            .panel,
+            .dock {
+                display: none;
+            }
+
+            .window {
+                left: 3vw;
+                top: 12vh;
+                width: 94vw;
+                height: 70vh;
+            }
+
+            body {
+                font-size: 10px;
+            }
+
+            .terminal {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="desktop">
+        <div class="panel">
+            <div class="panel-left">
+                <span class="pill-red"></span>
+                <span class="panel-weather">
+                    <svg class="panel-icon" id="panel-icon" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    <span id="panel-temp">--°</span>
+                </span>
+            </div>
+            <div class="panel-clock" id="panel-clock">--:-- --</div>
+            <div class="panel-right">
+                <div class="tray">
+                    <img src="icons/steam-mono.png" alt="Steam">
+                    <img src="icons/telegram-mono.svg" alt="Telegram">
+                </div>
+            </div>
+        </div>
+
+        <div class="dock">
+            <svg class="dock-tool dots" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>
+            <span class="dock-sep"></span>
+            <span class="dock-app"><img src="icons/dolphin-red.svg" alt="Dolphin"></span>
+            <span class="dock-app"><img src="icons/brave.png" alt="Brave"></span>
+            <span class="dock-app"><img src="icons/steam.png" alt="Steam"></span>
+            <span class="dock-app"><img src="icons/telegram.png" alt="Telegram"></span>
+            <span class="dock-app active"><img src="icons/konsole.svg" alt="Konsole"></span>
+            <svg class="dock-tool" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </div>
+
+        <div class="widget weather">
+            <svg class="weather-icon" id="weather-icon" viewBox="0 0 24 24"></svg>
+            <div class="weather-temp" id="weather-temp">--°</div>
+            <div class="weather-cond" id="weather-cond">LOADING</div>
+        </div>
+
+        <div class="widget cat">
+            <img src="cat.jpeg" alt="">
+        </div>
+
+        <div class="window">
+            <div class="titlebar">
+                <div class="tb-left">
+                    <svg class="ic" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+                    <svg class="ic" viewBox="0 0 16 16"><rect x="2" y="4" width="9" height="9" rx="1"/><path d="M5 2h9v9"/></svg>
+                </div>
+                <span class="title">~ : bash — Konsole</span>
+                <div class="controls">
+                    <span class="help">?</span>
+                    <svg class="ic" viewBox="0 0 16 16"><path d="M3 8h10"/></svg>
+                    <svg class="ic" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>
+                    <svg class="ic" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="tb-group">
+                    <span class="tb-item">
+                        <svg class="ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M8 6v4M6 8h4"/></svg>
+                        New Tab
+                        <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M4 6l4 4 4-4"/></svg>
+                    </span>
+                    <span class="tb-item">
+                        <svg class="ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M8 3v10"/></svg>
+                        Split View
+                    </span>
+                </div>
+                <div class="tb-group">
+                    <span class="tb-item dim">
+                        <svg class="ic" viewBox="0 0 16 16"><rect x="3" y="2" width="8" height="10" rx="1"/><path d="M5 14h7V5"/></svg>
+                        Copy
+                    </span>
+                    <span class="tb-item">
+                        <svg class="ic" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11" rx="1"/><rect x="6" y="1.5" width="4" height="3" rx="0.5"/></svg>
+                        Paste
+                    </span>
+                    <span class="tb-item">
+                        <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+                        Find
+                    </span>
+                    <svg class="ic" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+                </div>
+            </div>
+
+            <div class="terminal">
+                <div class="neofetch">
+                    <pre class="logo"><span class="w">                  -`
+                 .o+`
+                `ooo/
+               `+oooo:
+              `+oooooo:
+              -+oooooo+:
+            `/:-:++oooo+:
+           `/++++/+++++++:
+          `/++++++++++++++:
+</span><span class="w">         `/+++o</span>oooooooo<span class="w">oooo/`</span>
+<span class="w">        ./</span>ooosssso++osssssso<span class="w">+`</span>
+       .oossssso-````/ossssss+`
+      -osssssso.      :ssssssso.
+     :osssssss/        osssso+++.
+    /ossssssss/        +ssssooo/-
+  `/ossssso+/:-        -:/+osssso+-
+ `+sso+:-`                 `.-/+oso:
+`++:.                           `-/+/
+.`                                 `/</pre><pre class="info"><span class="user-name">sacon1s</span>@<span class="user-name">sacon1sarch</span>
+-------------------
+<span class="key">Age:</span> 15
+<span class="key">Location:</span> Moscow, Russia
+<span class="key">OS:</span> Arch Linux x86_64
+<span class="key">Host:</span> MS-7D46 (1.0)
+<span class="key">CPU:</span> 12th Gen Intel(R) Core(TM) i5-12400F (12) @ 4.40 GHz
+<span class="key">GPU:</span> NVIDIA GeForce RTX 3070 [Discrete]
+<span class="key">Memory:</span> 32 GB
+<span class="key">Storage:</span> 931.5 GB + 931.5 GB + 111.8 GB
+<span class="key">Display:</span> 27" 1920x1080 @ 180 Hz
+
+<span style="background:#7f8c8d">   </span><span style="background:#ed1515">   </span><span style="background:#11d116">   </span><span style="background:#f67400">   </span><span style="background:#1d99f3">   </span><span style="background:#9b59b6">   </span><span style="background:#1abc9c">   </span><span style="background:#fcfcfc">   </span>
+<span style="background:#4d4d4d">   </span><span style="background:#c0392b">   </span><span style="background:#1cdc9a">   </span><span style="background:#fdbc4b">   </span><span style="background:#3daee9">   </span><span style="background:#8e44ad">   </span><span style="background:#16a085">   </span><span style="background:#ffffff">   </span></pre>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">About me:</div>
+                    <p class="about-text">stupid ass</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Social Links:</div>
+                    <div class="links-list links">
+                        <a href="https://www.youtube.com/@%D1%81%D0%B0%D0%BA%D0%BE%D0%BD%D0%B8%D1%81" target="_blank">YouTube</a>
+                        <a href="https://t.me/sacon1s" target="_blank">Telegram</a>
+                        <a href="https://github.com/sacon1s" target="_blank">GitHub</a>
+                        <span>Discord: brainrotkiller3000</span>
+                    </div>
+                </div>
+
+                <div class="session">
+                    <div class="history"></div>
+                    <form class="prompt-line" autocomplete="off">
+                        <span class="ps1">[sacon1s@sacon1sarch ~]$ </span><input class="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="terminal input">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const terminal = document.querySelector('.terminal');
+            const output = document.querySelector('.history');
+            const form = document.querySelector('.prompt-line');
+            const input = document.querySelector('.cmd');
+            const PS1 = '[sacon1s@sacon1sarch ~]$ ';
+            const past = [];
+            let pos = 0;
+
+            const links = {
+                youtube: 'https://www.youtube.com/@%D1%81%D0%B0%D0%BA%D0%BE%D0%BD%D0%B8%D1%81',
+                telegram: 'https://t.me/sacon1s',
+                github: 'https://github.com/sacon1s'
+            };
+
+            const files = {
+                'about.txt': () => document.querySelector('.about-text').textContent,
+                'links.txt': () => [...Object.entries(links).map(([name, url]) => `${name}: ${url}`), 'discord: brainrotkiller3000'].join('\n'),
+                'secret.txt': () => 'you found it.\ntry: sudo make me a sandwich'
+            };
+
+            const HELP = [
+                'Available commands:',
+                '  help            show this list',
+                '  about           read about me',
+                '  ls              list files',
+                '  cat <file>      print a file',
+                '  neofetch        system info',
+                '  links           social links',
+                '  open <name>     open youtube, telegram or github',
+                '  whoami          who is this?',
+                '  uname -a        kernel info',
+                '  date            current date and time',
+                '  echo <text>     print text',
+                '  cowsay <text>   moo',
+                '  clear           clear the screen'
+            ].join('\n');
+
+            const TRAIN = [
+                '      ====        ________',
+                '  _D _|  |_______/        \\__I_I_____===__|',
+                '   |(_)---  |   H\\________/ |   |'
+            ].join('\n');
+
+            function cow(text) {
+                const top = '_'.repeat(text.length + 2);
+                const bottom = '-'.repeat(text.length + 2);
+                return [
+                    ` ${top}`,
+                    `< ${text} >`,
+                    ` ${bottom}`,
+                    '        \\   ^__^',
+                    '         \\  (oo)\\_______',
+                    '            (__)\\       )\\/\\',
+                    '                ||----w |',
+                    '                ||     ||'
+                ].join('\n');
+            }
+
+            function run(line) {
+                const parts = line.trim().split(/\s+/);
+                const cmd = parts[0];
+                const rest = parts.slice(1).join(' ');
+
+                switch (cmd) {
+                    case '':
+                        return '';
+                    case 'help':
+                        return HELP;
+                    case 'clear':
+                        output.textContent = '';
+                        return null;
+                    case 'whoami':
+                        return 'sacon1s';
+                    case 'hostname':
+                        return 'sacon1sarch';
+                    case 'uname':
+                        return rest === '-a'
+                            ? 'Linux sacon1sarch 7.3.8-arch1-1 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux'
+                            : 'Linux';
+                    case 'date':
+                        return new Date().toString();
+                    case 'ls':
+                        return Object.keys(files).join('  ');
+                    case 'about':
+                        return files['about.txt']();
+                    case 'cat': {
+                        if (!rest) return 'cat: missing file operand';
+                        const file = files[rest];
+                        return file ? file() : `cat: ${rest}: No such file or directory`;
+                    }
+                    case 'links':
+                        return files['links.txt']();
+                    case 'neofetch':
+                        return [
+                            'sacon1s@sacon1sarch',
+                            '-------------------',
+                            'OS: Arch Linux x86_64',
+                            'Kernel: 7.3.8-arch1-1',
+                            'CPU: 12th Gen Intel i5-12400F (12) @ 4.40 GHz',
+                            'GPU: NVIDIA GeForce RTX 3070',
+                            'Memory: 32 GB'
+                        ].join('\n');
+                    case 'open': {
+                        const url = links[rest.toLowerCase()];
+                        if (!url) return rest
+                            ? `open: unknown target '${rest}' (try youtube, telegram or github)`
+                            : 'usage: open <youtube|telegram|github>';
+                        window.open(url, '_blank', 'noopener');
+                        return `opening ${rest.toLowerCase()}...`;
+                    }
+                    case 'echo':
+                        return rest;
+                    case 'cowsay':
+                        return cow(rest || 'moo');
+                    case 'sudo':
+                        return rest === 'make me a sandwich'
+                            ? 'Okay.'
+                            : 'sacon1s is not in the sudoers file. This incident will be reported.';
+                    case 'rm':
+                        return rest.includes('/') && rest.replace(/-\S+\s*/g, '').trim() === '/'
+                            ? "rm: it is dangerous to operate recursively on '/'\nnice try."
+                            : `rm: cannot remove '${rest}': Permission denied`;
+                    case 'pacman':
+                        return 'error: you cannot perform this operation unless you are root.';
+                    case 'btw':
+                        return 'I use Arch btw.';
+                    case 'sl':
+                        return TRAIN + '\nDid you mean ls?';
+                    case 'hi':
+                    case 'hello':
+                        return 'Hi! Type "help" to see what you can do.';
+                    case 'exit':
+                        return 'There is no escape. Close the tab yourself.';
+                    default:
+                        return `bash: ${cmd}: command not found`;
+                }
+            }
+
+            function print(text) {
+                const el = document.createElement('div');
+                el.textContent = text;
+                output.appendChild(el);
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const line = input.value;
+                input.value = '';
+                print(PS1 + line);
+                if (line.trim()) past.push(line);
+                pos = past.length;
+                const result = run(line);
+                if (result) print(result);
+                terminal.scrollTop = terminal.scrollHeight;
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowUp' && pos > 0) {
+                    pos--;
+                    input.value = past[pos];
+                    e.preventDefault();
+                } else if (e.key === 'ArrowDown') {
+                    pos = Math.min(past.length, pos + 1);
+                    input.value = pos < past.length ? past[pos] : '';
+                    e.preventDefault();
+                }
+            });
+
+            terminal.addEventListener('click', function () {
+                if (!window.getSelection().toString()) input.focus();
+            });
+
+            input.focus();
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const CLOUD = 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z';
+            const icons = {
+                sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+                partly: '<circle cx="8" cy="8" r="3"/><path d="M8 2v1M2.5 8h1M4.2 4.2l.7.7M11.8 4.2l-.7.7"/><path d="' + CLOUD + '" fill="#2b2c2b"/>',
+                cloud: '<path d="' + CLOUD + '"/>',
+                rain: '<path d="' + CLOUD + '"/><path d="M8 21l-1 2M12 21l-1 2M16 21l-1 2"/>',
+                snow: '<path d="' + CLOUD + '"/><path d="M8 21h.01M12 21h.01M16 21h.01"/>',
+                storm: '<path d="' + CLOUD + '"/><path d="M12.5 12l-2 4h3l-2 4"/>',
+                fog: '<path d="M3 8h18M6 12h12M3 16h18M6 20h12"/>'
+            };
+
+            const temp = document.getElementById('weather-temp');
+            const cond = document.getElementById('weather-cond');
+            const icon = document.getElementById('weather-icon');
+            const panelTemp = document.getElementById('panel-temp');
+            const panelIcon = document.getElementById('panel-icon');
+
+            function describe(code) {
+                if (code === 0) return ['CLEAR', 'sun'];
+                if (code === 1) return ['MAINLY CLEAR', 'sun'];
+                if (code === 2) return ['PARTLY CLOUDY', 'partly'];
+                if (code === 3) return ['OVERCAST', 'cloud'];
+                if (code === 45 || code === 48) return ['FOG', 'fog'];
+                if ([51, 53, 55, 56, 57].includes(code)) return ['DRIZZLE', 'rain'];
+                if ([61, 63, 65, 66, 67].includes(code)) return ['RAIN', 'rain'];
+                if ([71, 73, 75, 77].includes(code)) return ['SNOW', 'snow'];
+                if ([80, 81, 82].includes(code)) return ['SHOWERS', 'rain'];
+                if ([85, 86].includes(code)) return ['SNOW SHOWERS', 'snow'];
+                if ([95, 96, 99].includes(code)) return ['STORM', 'storm'];
+                return ['UNKNOWN', 'cloud'];
+            }
+
+            async function update() {
+                try {
+                    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62&current=temperature_2m,weather_code');
+                    if (!res.ok) throw new Error(res.status);
+                    const { current } = await res.json();
+                    const t = Math.round(current.temperature_2m);
+                    const [label, name] = describe(current.weather_code);
+                    temp.textContent = (t > 0 ? '+' : '') + t + '°';
+                    cond.textContent = label;
+                    icon.innerHTML = icons[name];
+                    panelTemp.textContent = temp.textContent;
+                    panelIcon.innerHTML = icons[name];
+                } catch (err) {
+                    temp.textContent = '--°';
+                    cond.textContent = 'OFFLINE';
+                    icon.innerHTML = icons.cloud;
+                    panelTemp.textContent = '--°';
+                    panelIcon.innerHTML = icons.cloud;
+                }
+            }
+
+            update();
+            setInterval(update, 10 * 60 * 1000);
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const clock = document.getElementById('panel-clock');
+
+            function tick() {
+                clock.textContent = new Date()
+                    .toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+                    .replace(/\u202f/g, ' ');
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        })();
+    </script>
+</body>
+</html>
