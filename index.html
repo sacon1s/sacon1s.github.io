@@ -635,6 +635,11 @@
                 </div>
 
                 <div class="section">
+                    <div class="section-title">Currently:</div>
+                    <div><span class="key">Status:</span> <span id="status">offline</span></div>
+                </div>
+
+                <div class="section">
                     <div class="section-title">About me:</div>
                     <p class="about-text">stupid ass</p>
                 </div>
@@ -856,6 +861,18 @@
                 info.innerHTML = infoLines.slice(0, shown).join('\n');
                 if (shown >= infoLines.length) clearInterval(typer);
             }, 70);
+
+            const STATUS_URL = 'https://sacon1s-status.netron.workers.dev/status';
+
+            function refreshStatus() {
+                const el = document.getElementById('status');
+                fetch(STATUS_URL)
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { el.textContent = d.status; })
+                    .catch(function () { el.textContent = 'offline'; });
+            }
+            refreshStatus();
+            setInterval(refreshStatus, 60000);
 
             const BOOT = Date.parse('2026-12-17T19:09:27Z');
 
