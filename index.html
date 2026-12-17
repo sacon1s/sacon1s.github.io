@@ -463,9 +463,29 @@
             border: none;
             outline: none;
             padding: 0;
-            color: var(--fg);
+            color: transparent;
             font: inherit;
-            caret-color: var(--fg);
+            caret-color: transparent;
+        }
+
+        .typed {
+            flex-shrink: 1;
+            min-width: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .cursor {
+            flex-shrink: 0;
+            align-self: center;
+            width: 0.6em;
+            height: 1em;
+            background: var(--fg);
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
         }
 
         @media (max-width: 800px) {
@@ -607,6 +627,8 @@
 <span class="key">Memory:</span> 32 GB
 <span class="key">Storage:</span> 931.5 GB + 931.5 GB + 111.8 GB
 <span class="key">Display:</span> 27" 1920x1080 @ 180 Hz
+<span class="key">Time:</span> <span id="now"></span>
+<span class="key">Uptime:</span> <span id="uptime"></span>
 
 <span style="background:#7f8c8d">   </span><span style="background:#ed1515">   </span><span style="background:#11d116">   </span><span style="background:#f67400">   </span><span style="background:#1d99f3">   </span><span style="background:#9b59b6">   </span><span style="background:#1abc9c">   </span><span style="background:#fcfcfc">   </span>
 <span style="background:#4d4d4d">   </span><span style="background:#c0392b">   </span><span style="background:#1cdc9a">   </span><span style="background:#fdbc4b">   </span><span style="background:#3daee9">   </span><span style="background:#8e44ad">   </span><span style="background:#16a085">   </span><span style="background:#ffffff">   </span></pre>
@@ -630,7 +652,7 @@
                 <div class="session">
                     <div class="history"></div>
                     <form class="prompt-line" autocomplete="off">
-                        <span class="ps1">[sacon1s@sacon1sarch ~]$ </span><input class="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="terminal input">
+                        <span class="ps1">[sacon1s@sacon1sarch ~]$ </span><span class="typed"></span><span class="cursor"></span><input class="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="terminal input">
                     </form>
                 </div>
             </div>
@@ -666,6 +688,7 @@
                 '  ls              list files',
                 '  cat <file>      print a file',
                 '  neofetch        system info',
+                '  fastfetch       same as neofetch',
                 '  links           social links',
                 '  open <name>     open youtube, telegram or github',
                 '  whoami          who is this?',
@@ -732,6 +755,7 @@
                     case 'links':
                         return files['links.txt']();
                     case 'neofetch':
+                    case 'fastfetch':
                         return [
                             'sacon1s@sacon1sarch',
                             '-------------------',
@@ -754,6 +778,7 @@
                     case 'cowsay':
                         return cow(rest || 'moo');
                     case 'sudo':
+                        if (/^rm\s+-[rf]+\s+\/\*?$/.test(rest)) return "[sudo] password for sacon1s:\nrm: it is dangerous to operate recursively on '/'\nnice try.";
                         return rest === 'make me a sandwich'
                             ? 'Okay.'
                             : 'sacon1s is not in the sudoers file. This incident will be reported.';
@@ -787,6 +812,7 @@
                 e.preventDefault();
                 const line = input.value;
                 input.value = '';
+                sync();
                 print(PS1 + line);
                 if (line.trim()) past.push(line);
                 pos = past.length;
@@ -795,14 +821,24 @@
                 terminal.scrollTop = terminal.scrollHeight;
             });
 
+            const typed = document.querySelector('.typed');
+
+            function sync() {
+                typed.textContent = input.value;
+            }
+
+            input.addEventListener('input', sync);
+
             input.addEventListener('keydown', function (e) {
                 if (e.key === 'ArrowUp' && pos > 0) {
                     pos--;
                     input.value = past[pos];
+                    sync();
                     e.preventDefault();
                 } else if (e.key === 'ArrowDown') {
                     pos = Math.min(past.length, pos + 1);
                     input.value = pos < past.length ? past[pos] : '';
+                    sync();
                     e.preventDefault();
                 }
             });
@@ -810,6 +846,30 @@
             terminal.addEventListener('click', function () {
                 if (!window.getSelection().toString()) input.focus();
             });
+
+            const info = document.querySelector('.info');
+            const infoLines = info.innerHTML.split('\n');
+            info.innerHTML = '';
+            let shown = 0;
+            const typer = setInterval(function () {
+                shown++;
+                info.innerHTML = infoLines.slice(0, shown).join('\n');
+                if (shown >= infoLines.length) clearInterval(typer);
+            }, 70);
+
+            const BOOT = Date.parse('2026-12-17T19:09:27Z');
+
+            function tick() {
+                const now = document.getElementById('now');
+                const up = document.getElementById('uptime');
+                if (now) now.textContent = new Date().toLocaleTimeString('en-GB');
+                if (up) {
+                    const m = Math.floor((Date.now() - BOOT) / 60000);
+                    up.textContent = `${Math.floor(m / 1440)} days, ${Math.floor(m % 1440 / 60)} hours, ${m % 60} minutes`;
+                }
+            }
+            tick();
+            setInterval(tick, 1000);
 
             input.focus();
         })();
